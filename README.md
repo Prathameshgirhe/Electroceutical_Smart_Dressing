@@ -327,7 +327,7 @@ Every feature in the report carries an evidence tier, so nothing is oversold.
 
 <div align="center">
 
-**[📥 Download the full report (PDF)](docs/Electroceutical_Smart_Dressing_Report.pdf)**  |  **[📥 Download the 6 slides (PDF)](docs/Electroceutical_Smart_Dressing_Slides.pdf)**
+**[📥 Download the full report (PDF)](assets/Electroceutical_Report.pdf)**  |  **[📥 Download the 6 slides (PDF)](assets/Electroceutical_Smart_Dressing_6_Slides.pptx)**
 
 <img src="assets/report-cover-01.png" alt="Report cover page" width="34%"/>
 
