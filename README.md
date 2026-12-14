@@ -219,7 +219,7 @@ flowchart LR
 ## 🛠️ Prototype
 
 <div align="center">
-<img src="assets/prototype-showcase.png" alt="Smart Wound Dressing prototype: ESP32 breadboard with sensors, OLED, status LEDs and buzzer" width="100%"/>
+<img src="assets/prototypeimage.jpeg" alt="Smart Wound Dressing prototype: ESP32 breadboard with sensors, OLED, status LEDs and buzzer" width="100%"/>
 <br/><sub>Illustrative AI-generated render of the prototype (not a photograph of the hardware).</sub>
 </div>
 
