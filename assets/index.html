@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Wound Dressing test bench</title>
+<meta name="claude:search" content="Interactive 3D simulator of a smart wound dressing breadboard. Drag a sun, heat source or blood drop to the sensors and watch the OLED, ten LEDs and buzzer show good, fair or serious.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;--bg:#cfc3a9;--ink:#1d2428;--panel:#fff;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#211d17;--ink:#eee8dc;--panel:#38322a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#211d17;--ink:#eee8dc;--panel:#38322a;color-scheme:dark}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font:13px system-ui,sans-serif;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;align-items:center}
+button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid #8a8170;border-radius:6px;padding:6px 10px;cursor:pointer}
+#v{flex:1;min-height:0;touch-action:none}
+#st{font-weight:700;font-size:15px;margin-right:auto}
+details{padding:0 10px 8px}input{width:4em}label{margin-right:10px;display:inline-block;margin-top:5px}
+</style>
+</head>
+<body>
+<div class="bar"><span id="st" aria-live="polite"></span><button id="b0">☀️ Sun on LDR</button><button id="b1">🔥 Heat on thermistor</button><button id="b2">🩸 Blood on sensor</button><button id="reset">Remove all</button></div>
+<div id="v"></div>
+<div class="bar"><span style="margin-right:auto">Drag the sun, flame or blood drop near its sensor. Drag empty space to rotate.</span><button id="snd">Buzzer sound: off</button><button id="iso">Front view</button><button id="top">Top view</button><button id="led">LED side</button></div>
+<details><summary>Thresholds (set these to match your code)</summary>
+<label>Light: fair <input type="number" id="l1" value="70">% serious <input type="number" id="l2" value="90">%</label>
+<label>Temp: fair <input type="number" id="t1" value="35">°C serious <input type="number" id="t2" value="38">°C</label>
+<label>Moisture: fair <input type="number" id="m1" value="40">% serious <input type="number" id="m2" value="80">%</label></details>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+const T=THREE,$=id=>document.getElementById(id),box=$('v'),scene=new T.Scene(),V=(x,y,z)=>new T.Vector3(x,y,z);
+const R=new T.WebGLRenderer({antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(R.domElement);
+const cam=new T.PerspectiveCamera(36,1,.1,300),ctl=new T.OrbitControls(cam,R.domElement);ctl.maxPolarAngle=1.5;
+scene.add(new T.HemisphereLight(0xffffff,0x554a3a,.8));const dl=new T.DirectionalLight(0xffffff,.55);dl.position.set(5,15,9);scene.add(dl);
+const Ms={},M=c=>c.isMaterial?c:Ms[c]||(Ms[c]=new T.MeshStandardMaterial({color:c,roughness:.55}));
+function add(g,c,x,y,z,p=scene){const m=new T.Mesh(g,M(c));m.position.set(x,y,z);p.add(m);return m}
+const B=(w,h,d,c,x,y,z,p)=>add(new T.BoxGeometry(w,h,d),c,x,y,z,p),C=(r,h,c,x,y,z,p)=>add(new T.CylinderGeometry(r,r,h,20),c,x,y,z,p),S=(r,c,x,y,z,p)=>add(new T.SphereGeometry(r,20,14),c,x,y,z,p);
+const W=(pts,c,r=.07)=>add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(a=>V(...a))),50,r,7),c,0,0,0);
+function canvas(w,h,pw,ph,x,y,z){const c=document.createElement('canvas');c.width=pw;c.height=ph;const t=new T.CanvasTexture(c),m=add(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:t,transparent:true}),x,y,z);m.rotation.x=-Math.PI/2;return[c.getContext('2d'),t,m]}
+// cloth, board, holes
+B(32,.3,22,0x9c8763,0,-.15,0);B(20,1,12,0xf2f1ea,0,.5,0);
+for(const x of[-7,-2.3,2.3,7])C(.18,.5,0xf2f1ea,x,.5,-6.2).rotation.x=Math.PI/2;
+const hm=new T.InstancedMesh(new T.BoxGeometry(.11,.02,.11),M(0x77756e),1500),o=new T.Object3D();let k=0;
+for(let i=0;i<60;i++)for(const z of[-5.5,-5.15,-4.1,-3.75,-3.4,-3.05,-2.7,-1.7,-1.35,-1,-.65,-.3,.5,.85,1.2,1.55,1.9,2.9,3.25,3.6,3.95,4.3,5.2,5.55]){o.position.set(-9.45+i*.32,1.01,z);o.updateMatrix();hm.setMatrixAt(k++,o.matrix)}
+hm.count=k;scene.add(hm);
+// ESP32 and USB
+B(6,.25,3.2,0x14171a,-6.3,1.5,.1);B(2.3,.3,2.1,0xb8bcc0,-5.3,1.77,.1);B(.8,.35,1,0xb8bcc0,-9.2,1.8,.1);
+for(let i=0;i<19;i++)for(const s of[-1.45,1.45])B(.12,.6,.12,0xd4a52a,-9+i*.3,1.4,.1+s);
+W([[-9.6,1.8,.1],[-11.5,1.6,0],[-13,.4,-2],[-13,.3,-8]],0xf4f4f4,.22);
+// moisture sensor (tip points right)
+const sh=new T.Shape();[[-10,-1.2],[-1,-1.2],[.3,0],[-1,1.2],[-10,1.2]].forEach((p,i)=>sh[i?'lineTo':'moveTo'](...p));
+add(new T.ExtrudeGeometry(sh,{depth:.22,bevelEnabled:false}),0x111214,0,1.15,4).rotation.x=-Math.PI/2;
+let[g,t]=canvas(5.8,2,580,200,-3.9,1.39,4);g.translate(290,100);g.rotate(Math.PI);g.fillStyle='#fff';g.font='44px monospace';g.textAlign='center';g.fillText('Capacitive  Soil',0,-20);g.fillText('Moisture  Sensor V2.0.0',0,50);
+B(.9,.8,1.6,0xf4f4f4,-9.7,1.75,4);for(let i=0;i<12;i++)B(.3,.15,.2,i%3?0xb08d57:0x222222,-9+(i%4)*.5,1.45,3.3+(i/4|0)*.65);
+[0xf2c515,0xd42525,0x222222].forEach((c,i)=>W([[-10,1.8,3.6+i*.4],[-11.5-i*.2,1.6,3],[-11,3,0],[-8,2.2,-1.35]],c,.09));
+const stain=S(1,new T.MeshStandardMaterial({color:0x9b0712,transparent:true,opacity:.9}),-2,1.4,4);
+// LDR module, upright
+B(1.8,3.3,.2,0x10455c,-.3,2.9,-.2);C(.42,.18,0xd9b98a,-.3,3.6,.2).rotation.x=Math.PI/2;for(const d of[-.2,.2])B(.05,.8,.05,0xb8bcc0,-.3+d,4.1,.1);
+B(.85,.85,.5,0x2266cc,0,2.55,.15);for(let i=0;i<4;i++){B(.28,.35,.4,0x151515,-.9+i*.4,1.3,0);B(.06,.5,.06,0xb8bcc0,-.9+i*.4,1.1,.25)}
+S(.1,new T.MeshBasicMaterial({color:0x44ff66}),.25,1.75,-.05);
+// thermistor and resistors
+S(.42,0x0d0d0d,2.5,3.1,1.3).scale.z=.6;for(const d of[-1,1])W([[2.5+d*.15,2.8,1.3],[2.5+d*.6,2.1,1.5],[2.5+d*.6,1,1.9]],0xb8bcc0,.04);
+function res(x,z,ry){const q=new T.Group();q.position.set(x,1.25,z);q.rotation.y=ry;scene.add(q);B(1.5,.05,.05,0xb8bcc0,0,0,0,q);B(.7,.25,.25,0xcfae7a,0,0,0,q);[0x7a3b10,0x111111,0xc22222].forEach((c,i)=>B(.08,.27,.27,c,-.2+i*.18,0,0,q))}
+res(2.2,2.6,Math.PI/2);res(7,4.2,0);
+// OLED and buzzer
+B(4.8,.25,4.2,0x135a94,6.2,1.4,.5);B(4.5,.15,2.9,0x05080b,6.2,1.6,.6);for(let i=0;i<4;i++)C(.1,.45,0xd4a52a,5.6+i*.4,1.7,-1.35);
+for(const x of[4.15,8.25])for(const z of[-1.3,2.3])C(.2,.05,0xc8ccd0,x,1.55,z);
+const[og,ot]=canvas(4.3,2.7,430,270,6.2,1.69,.6);
+C(.9,1.1,0x141414,9,1.55,4.3);C(.18,.02,0x000000,9,2.12,4.3);
+// power and ground wires
+[[[-7,-1.6],[-3,-2],[4,-1.7],[4,1.5]],[[-1.8,-2.8],[-2.1,.5],[-1.9,2],[-.6,2.1]],[[1.2,-2.8],[1.3,0],[1.7,2.2]],[[-8,2.2],[-4,2.7],[3,2.9],[9.6,3]],[[7,-1.7],[9.3,-1.5],[9.6,1],[9.6,3]]].forEach(p=>W(p.map(a=>[a[0],1.2,a[1]]),0xd42525));
+[[[-7,-2],[-3,-2.3],[-2.6,2],[0,2.4]],[[-8,2.4],[-3,3],[4,2.6],[5,3.6]],[[3.3,-2.8],[3.6,0],[3.7,3.4]],[[8.5,-3],[9.7,-2],[9.8,3],[9.7,4.2]]].forEach(p=>W(p.map(a=>[a[0],1.22,a[1]]),0x151515));
+// 10 LEDs: 3 green, 2 yellow, 5 red, with ribbon wires
+const wc=[0xf4f4f4,0xb9c2c6,0x7a4fb0,0x2457c5,0x1f9d55,0xf2d21a,0xf07b17,0xd42525,0x7a4a28,0x151515];
+const leds=wc.map((w,i)=>{const x=-8.2+i*1.8,c=i<3?0x22ff66:i<5?0xffc414:0xff2015,m=new T.MeshStandardMaterial({color:c,emissive:c,transparent:true});
+C(.34,.65,m,x,3.6,-4.8);S(.34,m,x,3.92,-4.8);for(const d of[-.14,.14])C(.03,2.5,0xb8bcc0,x+d,2.1,-4.8);res(x+.7,-3.5,Math.PI/2);B(.3,1,.3,0x111111,x,1.6,-2.9);
+const s=i*.14;W([[x,2.1,-2.9],[x-.1,3.7,-3.2],[x-1.4,5.3+s,-2.6],[-5.5+i*.3,6+s,-1.2],[-9+i*.15,4,.3],[-8.6+i*.45,1.8,i<5?1.55:-1.35]],w,.08);
+const l=new T.PointLight(c,0,4);l.position.set(x,4,-4.6);scene.add(l);return{m,l}});
+// draggable stimuli
+function emoji(ch){const c=document.createElement('canvas');c.width=c.height=128;const q=c.getContext('2d');q.font='100px serif';q.textAlign='center';q.textBaseline='middle';q.fillText(ch,64,70);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c),depthTest:false}));s.scale.set(2.4,2.4,1);scene.add(s);return s}
+const items=[{s:emoji('☀️'),home:V(-3,6,7.5),at:V(-.3,4.4,.8),h:5},{s:emoji('🔥'),home:V(2,3,7.5),at:V(2.5,3.6,2),h:3.6},{s:emoji('🩸'),home:V(6,3,7.5),at:V(-2,2.3,4),h:2.3}];
+items.forEach(i=>i.s.position.copy(i.home));
+const near=(d,a,b)=>Math.max(0,Math.min(1,(b-d)/(b-a)));
+let status='GOOD',last='';
+function update(){const[su,he,bl]=items.map(i=>i.s.position),d=(p,x,z)=>Math.hypot(p.x-x,p.z-z);
+const ldr=Math.round(43+57*near(d(su,-.3,.3),1,7)),temp=22.6+19.4*near(d(he,2.5,1.3),.8,5);
+const f=near(Math.hypot(bl.x-Math.max(-8,Math.min(0,bl.x)),bl.z-4),.4,3),moist=Math.round(1+99*f);
+const lv=(v,a,b)=>v>=+$(b).value?2:v>=+$(a).value?1:0,n=Math.max(lv(ldr,'l1','l2'),lv(temp,'t1','t2'),lv(moist,'m1','m2'));
+status=['GOOD','FAIR','SERIOUS'][n];stain.visible=f>.05;stain.scale.set(.3+1.4*f,.08,.3+.8*f);stain.position.x=Math.max(-8,Math.min(-1,bl.x));
+const key=[status,ldr,temp.toFixed(1),moist].join();if(key==last)return;last=key;
+$('st').textContent=`${status}: moisture ${moist}%, temp ${temp.toFixed(1)}°C, light ${ldr}%`;
+leds.forEach((q,i)=>{const on=n==0?i<2:n==1?i>1&&i<5:true;q.m.emissiveIntensity=on?1:.05;q.m.opacity=on?1:.65;q.l.intensity=on?.5:0});
+const g=og;g.fillStyle='#02060a';g.fillRect(0,0,430,270);g.fillStyle=g.strokeStyle='#62d8ff';g.lineWidth=4;g.font='bold 30px monospace';g.fillText('SMART WOUND DRESSING',35,42,360);g.fillRect(15,58,400,4);g.strokeRect(18,78,180,170);g.fillText('STATUS:',34,125);g.fillText(status,34,210,150);g.fillText(`MOIST: ${moist}%`,215,102);g.strokeRect(215,118,195,24);g.fillRect(219,122,1.87*moist,16);g.fillText(`TEMP:${temp.toFixed(1)}C`,215,195);g.fillText(`LDR :${ldr}%`,215,238);ot.needsUpdate=true}
+// drag
+const ray=new T.Raycaster(),p=new T.Vector2(),pl=new T.Plane(V(0,1,0),0),hit=V(0,0,0);let drag=null;
+function aim(e){const r=R.domElement.getBoundingClientRect();p.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(p,cam)}
+R.domElement.addEventListener('pointerdown',e=>{aim(e);const h=ray.intersectObjects(items.map(i=>i.s))[0];if(h){drag=items.find(i=>i.s==h.object);ctl.enabled=false;R.domElement.setPointerCapture(e.pointerId)}},true);
+R.domElement.addEventListener('pointermove',e=>{if(!drag)return;aim(e);pl.constant=-drag.h;if(ray.ray.intersectPlane(pl,hit))drag.s.position.set(Math.max(-13,Math.min(13,hit.x)),drag.h,Math.max(-8,Math.min(9,hit.z)))});
+for(const ev of['pointerup','pointercancel'])R.domElement.addEventListener(ev,()=>{drag=null;ctl.enabled=true});
+items.forEach((it,i)=>$('b'+i).onclick=()=>it.s.position.copy(it.s.position.distanceTo(it.at)<.1?it.home:it.at));
+$('reset').onclick=()=>items.forEach(i=>i.s.position.copy(i.home));
+document.querySelectorAll('input').forEach(i=>i.oninput=()=>last='');
+let ac,osc,gn,sound=false;
+$('snd').onclick=()=>{sound=!sound;if(!ac){ac=new AudioContext();osc=ac.createOscillator();gn=ac.createGain();osc.type='square';osc.frequency.value=2000;gn.gain.value=0;osc.connect(gn).connect(ac.destination);osc.start()}ac.resume();$('snd').textContent='Buzzer sound: '+(sound?'on':'off')};
+let far=1;
+function view(x,y,z){ctl.target.set(0,1.5,0);cam.position.set(x*far,y*far,z*far);ctl.update()}
+function size(){const w=box.clientWidth,h=box.clientHeight;R.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();far=Math.max(1,1.6/cam.aspect)}
+addEventListener('resize',size);size();$('iso').onclick=()=>view(0,19,23);$('top').onclick=()=>view(0,36,.1);$('led').onclick=()=>view(0,13,-25);view(0,19,23);
+R.setAnimationLoop(t=>{update();if(gn)gn.gain.value=sound&&status=='SERIOUS'&&t%500<250?.04:0;R.render(scene,cam)});
+</script>
+</body>
+</html>
