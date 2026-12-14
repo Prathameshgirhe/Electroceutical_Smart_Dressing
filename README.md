@@ -228,6 +228,13 @@ flowchart LR
 
 The breadboard proves the **sensing, display and alert branch** of the dressing. The status escalates from GOOD to SERIOUS as moisture rises from 2 % to 84 %.
 
+<div align="center">
+<img src="assets/prototype-breadboard.png" alt="Illustrative render of the ESP32 breadboard with sensors, OLED, status LEDs and buzzer" width="92%"/>
+<br/><sub>Illustrative render of the breadboard layout (not a photograph of the hardware).</sub>
+</div>
+
+<br/>
+
 | | 🟢 Dry dressing | 🔴 Saturated dressing |
 |---|---|---|
 | 🚦 Status | 🟢 **GOOD** (green LEDs lit) | 🔴 **SERIOUS** (red LEDs lit) |
