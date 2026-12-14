@@ -82,7 +82,7 @@ A full 3D model of the breadboard prototype that runs in your browser. Drag a su
 
 <div align="center">
 
-### [🚀 Open the live 3D test bench](https://YOUR-USERNAME.github.io/electroceutical-smart-dressing/)
+### [🚀 Open the live 3D test bench](https://Prathameshgirhe.github.io/Electroceutical_Smart_Dressing/assets/index.html)
 
 <img src="assets/3d-hardware-model.png" alt="3D model of the ESP32 smart wound dressing breadboard" width="92%"/>
 
