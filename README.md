@@ -216,14 +216,6 @@ flowchart LR
     classDef x fill:#111827,stroke:#e11d48,stroke-width:3px,color:#fff;
 ```
 
-### 🥞 Six-layer laminate, outside to skin
-
-<div align="center">
-<img src="assets/laminate.svg" alt="Six-layer laminate drawn as a coloured stack: top film, encapsulation, red emitter, sensors, control island, hydrogel pad" width="92%"/>
-</div>
-
----
-
 ## 🛠️ Prototype
 
 <div align="center">
