@@ -18,8 +18,8 @@
 
 `Prathamesh Vilas Girhe`  |  `Guide: Mr. Ganesh Phuley`  |  `Govt. College of Engineering and Research, Avasari (Kh), Pune`
 
-<img src="assets/prototype-breadboard.png" alt="Illustrative render of the ESP32 breadboard with sensors, OLED, status LEDs and buzzer" width="92%"/>
-<br/><sub>Illustrative render of the breadboard prototype layout (not a photograph of the hardware).</sub>
+<img src="assets/prototype-showcase.png" alt="Smart Wound Dressing prototype showcase: ESP32 breadboard with sensors, OLED, status LEDs and buzzer" width="100%"/>
+<br/><sub>Illustrative AI-generated render of the prototype (not a photograph of the hardware).</sub>
 
 </div>
 
@@ -229,7 +229,30 @@ flowchart LR
 
 ## 🛠️ Working prototype
 
-The breadboard proves the **sensing, display and alert branch** of the dressing. The status escalates from GOOD to SERIOUS as moisture rises from 2 % to 84 %.
+**Prototype V1.0** is a breadboard proof of concept for the **sensing, display and alert branch** of the dressing, built around an ESP32. The [showcase image](assets/prototype-showcase.png) illustrates the layout.
+
+### 🧩 What is on the board
+
+| Block | Parts | What it does |
+|---|---|---|
+| 🧠 Control | ESP32 dev board, USB powered | Reads the sensors and runs the status logic |
+| 📡 Sensing | LDR module, thermistor, capacitive moisture sensor | Light level, temperature and moisture readings |
+| 🖥️ Display | 0.96 in I2C OLED | Shows status, moisture, temperature and LDR values |
+| 🚦 Alerts | 3 green, 2 yellow, 5 red LEDs and a buzzer | Signals GOOD, FAIR or SERIOUS |
+
+### ⚙️ How it works
+
+1. The ESP32 reads all three sensors.
+2. Each reading is compared with its thresholds, and the worst sensor sets the status.
+3. The OLED and LED bar show the result, and the buzzer sounds in the SERIOUS state.
+
+### 🚧 Not part of this prototype yet
+
+The red-light therapy emitter, wireless link, phone app, battery power and skin-like laminate are proposed in the report. The board has not been tested on patients or wounds.
+
+### 📋 Recorded states
+
+The status escalates from GOOD to SERIOUS as moisture rises from 2 % to 84 %.
 
 | | 🟢 Dry dressing | 🔴 Saturated dressing |
 |---|---|---|
