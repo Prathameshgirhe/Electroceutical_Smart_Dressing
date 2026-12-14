@@ -4,7 +4,7 @@
 
 <br/>
 
-[![Live 3D demo](https://img.shields.io/badge/LIVE-3D%20test%20bench-ff3b3b?style=for-the-badge&logo=threedotjs&logoColor=white)](https://Prathameshgirhe.github.io/Electroceutical_Smart_Dressing/)
+[![Live 3D demo](https://img.shields.io/badge/LIVE-3D%20test%20bench-ff3b3b?style=for-the-badge&logo=threedotjs&logoColor=white)](https://Prathameshgirhe.github.io/Electroceutical_Smart_Dressing/assets/index.html)
 [![Full report](https://img.shields.io/badge/READ-full%20report%20(PDF)-a31d36?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](docs/Electroceutical_Smart_Dressing_Report.pdf)
 [![Slides](https://img.shields.io/badge/VIEW-6%20slides-5b3fa0?style=for-the-badge&logo=microsoftpowerpoint&logoColor=white)](docs/Electroceutical_Smart_Dressing_Slides.pdf)
 
