@@ -251,9 +251,9 @@ The status escalates from GOOD to SERIOUS as moisture rises from 2 % to 84 %.
 | | 🟢 Dry dressing | 🔴 Saturated dressing |
 |---|---|---|
 | 🚦 Status | 🟢 **GOOD** (green LEDs lit) | 🔴 **SERIOUS** (red LEDs lit) |
-| 💧 Moisture | 2 % | 84 % |
-| 🌡️ Temperature | 22.2 °C | 20.8 °C |
-| ☀️ LDR | 83 % | 85 % |
+| 💧 Moisture | 2 % | 80 % |
+| 🌡️ Temperature | 22.2 °C | 40.8 °C |
+| ☀️ LDR | 20 % | 85 % |
 
 <div align="center">
 <img src="assets/slides/slide-4.png" alt="Slide showing the real breadboard in GOOD and SERIOUS states" width="86%"/>
