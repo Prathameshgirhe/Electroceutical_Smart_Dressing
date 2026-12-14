@@ -18,9 +18,6 @@
 
 `Prathamesh Vilas Girhe`  |  `Guide: Mr. Ganesh Phuley`  |  `Govt. College of Engineering and Research, Avasari (Kh), Pune`
 
-<img src="assets/prototype-showcase.png" alt="Smart Wound Dressing prototype showcase: ESP32 breadboard with sensors, OLED, status LEDs and buzzer" width="100%"/>
-<br/><sub>Illustrative AI-generated render of the prototype (not a photograph of the hardware).</sub>
-
 </div>
 
 ---
@@ -33,7 +30,7 @@
 [![bench](https://img.shields.io/badge/🧊-Live%203D%20bench-7c3aed?style=for-the-badge)](#-live-3d-test-bench)
 [![circuit](https://img.shields.io/badge/🔌-Circuit-2563eb?style=for-the-badge)](#-circuit-diagram)
 [![logic](https://img.shields.io/badge/🧠-How%20it%20thinks-0f9d84?style=for-the-badge)](#-how-the-system-thinks)
-[![proto](https://img.shields.io/badge/🛠️-Prototype-f59e0b?style=for-the-badge)](#-working-prototype)
+[![proto](https://img.shields.io/badge/🛠️-Prototype-f59e0b?style=for-the-badge)](#-prototype)
 [![numbers](https://img.shields.io/badge/📊-Feasibility-db2777?style=for-the-badge)](#-feasibility-numbers)
 <br/>
 [![proof](https://img.shields.io/badge/🔬-Proven%20or%20not-e11d48?style=for-the-badge)](#-what-is-proven-and-what-is-not)
@@ -227,9 +224,14 @@ flowchart LR
 
 ---
 
-## 🛠️ Working prototype
+## 🛠️ Prototype
 
-**Prototype V1.0** is a breadboard proof of concept for the **sensing, display and alert branch** of the dressing, built around an ESP32. The [showcase image](assets/prototype-showcase.png) illustrates the layout.
+<div align="center">
+<img src="assets/prototype-showcase.png" alt="Smart Wound Dressing prototype: ESP32 breadboard with sensors, OLED, status LEDs and buzzer" width="100%"/>
+<br/><sub>Illustrative AI-generated render of the prototype (not a photograph of the hardware).</sub>
+</div>
+
+**Prototype V1.0** is a breadboard proof of concept for the **sensing, display and alert branch** of the dressing, built around an ESP32.
 
 ### 🧩 What is on the board
 
